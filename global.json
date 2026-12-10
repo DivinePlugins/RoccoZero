@@ -1,10 +1,10 @@
 {
   "sdk": {
-    "version": "11.0.100-rc.1.26425.128",
+    "version": "11.0.100-rc.3.26522.148",
     "rollForward": "patch",
     "allowPrerelease": true
   },
   "msbuild-sdks": {
-    "Divine.Sdk": "2.3.0"
+    "Divine.Sdk": "2.3.4"
   }
 }
