@@ -68,7 +68,7 @@ internal class Verification
 
     public void Dispose()
     {
-        //RendererManager.Draw -= OnRendererDraw;
+        RendererManager.Draw -= OnRendererDraw;
     }
 
     public void EntityVerification(Vector3 position, string textureName, AbilityId abilityId, int playerId, bool isDangerous, string particleName = "")

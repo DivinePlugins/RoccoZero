@@ -66,6 +66,7 @@ public sealed class AbilityManager
         //UpdateManager.Subscribe(500, OnInventoryUpdate);
 
         Entity.NetworkPropertyChanged += OnNetworkPropertyChanged;
+        Bootstrapper.MainDeactivate += () => Entity.NetworkPropertyChanged -= OnNetworkPropertyChanged;
     }
 
     private static SpellEventHandler spellAdded;

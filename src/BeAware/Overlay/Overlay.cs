@@ -79,6 +79,7 @@ internal abstract class Overlay
 
     public void Dispose()
     {
+        SpellsMenu.ModeItem.ValueChanged -= SpellModeValueChanging;
         RendererManager.Draw -= OnRendererManagerDraw;
     }
 

@@ -88,6 +88,7 @@ public class SideMessage
         sideMessages = new Dictionary<string, SideMessage>();
         mSideMessageInitialized = true;
         RendererManager.Draw += OnDraw;
+        Bootstrapper.MainDeactivate += () => RendererManager.Draw -= OnDraw;
     }
 
     public void AddElement(Vector2 position, Vector2 size, string textureKey, ImageType imageType = ImageType.Default)

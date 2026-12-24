@@ -39,6 +39,8 @@ namespace Divine.SkywrathMage.Combos
 
         public override void Dispose()
         {
+            UpdateManager.DestroyIngameUpdate(UpdateHandler);
+
             base.Dispose();
 
             SmartArcaneBoltMenu.SpamHotkeyItem.ValueChanged -= SpamHotkeyChanged;

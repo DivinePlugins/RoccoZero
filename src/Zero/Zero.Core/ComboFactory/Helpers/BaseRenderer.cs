@@ -57,6 +57,8 @@ namespace Divine.Core.ComboFactory.Helpers
 
         public virtual void Dispose()
         {
+            SettingsMenu.EnableDrawingItem.ValueChanged -= DisableChanged;
+
             if (SettingsMenu.EnableDrawingItem)
             {
                 TextPanelMenu.ComboPanelItem.ValueChanged -= ComboPanelChanged;

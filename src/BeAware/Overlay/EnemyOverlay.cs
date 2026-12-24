@@ -29,7 +29,9 @@ internal sealed class EnemyOverlay : Overlay
         PanelMove = new PanelMove(new Vector2(EmemyItemPanelMenu.PositionXItem, EmemyItemPanelMenu.PositionYItem));
         PanelMove.ValueChanged += PanelMoveChanged;
 
-        EmemyItemPanelMenu.MoveItem.ValueChanged += OnMoveValueChanged;
+        var moveItemItem = EmemyItemPanelMenu.MoveItem;
+        moveItemItem.ValueChanged += OnMoveValueChanged;
+        Bootstrapper.MainDeactivate += () => moveItemItem.ValueChanged -= OnMoveValueChanged;
 
         RendererManager.LoadImageFromAssembly("BeAware.Resources.Textures.ui_manabar.png");
         RendererManager.LoadImageFromAssembly("BeAware.Resources.Textures.item_panel.png");

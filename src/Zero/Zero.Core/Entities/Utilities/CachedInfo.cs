@@ -22,6 +22,7 @@ public sealed class CachedInfo
     static CachedInfo()
     {
         RendererManager.Draw += OnUpdate;
+        Bootstrapper.MainDeactivate += () => RendererManager.Draw -= OnUpdate;
     }
 
     private static void OnUpdate()

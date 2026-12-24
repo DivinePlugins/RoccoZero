@@ -62,16 +62,23 @@ public sealed class UnitManager
         AbilityManager = new AbilityManager();
 
         EntityManager.EntityAdded += OnEntityAdded;
+        Bootstrapper.MainDeactivate += () => EntityManager.EntityAdded -= OnEntityAdded;
         EntityManager.EntityRemoved += OnEntityRemoved;
+        Bootstrapper.MainDeactivate += () => EntityManager.EntityRemoved -= OnEntityRemoved;
 
         Entity.NetworkPropertyChanged += OnNetworkPropertyChanged;
+        Bootstrapper.MainDeactivate += () => Entity.NetworkPropertyChanged -= OnNetworkPropertyChanged;
 
         Entity.AnimationChanged += OnAnimationChanged;
+        Bootstrapper.MainDeactivate += () => Entity.AnimationChanged -= OnAnimationChanged;
 
         OrderManager.OrderAdding += OnOrderAdding;
+        Bootstrapper.MainDeactivate += () => OrderManager.OrderAdding -= OnOrderAdding;
 
         ModifierManager.ModifierAdded += OnModifierAdded;
+        Bootstrapper.MainDeactivate += () => ModifierManager.ModifierAdded -= OnModifierAdded;
         ModifierManager.ModifierRemoved += OnModifierRemoved;
+        Bootstrapper.MainDeactivate += () => ModifierManager.ModifierRemoved -= OnModifierRemoved;
     }
 
     private static UnitEventHandler unitAdded;

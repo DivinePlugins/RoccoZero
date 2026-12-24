@@ -75,7 +75,7 @@ internal class Additional
     {
         RendererManager.Draw -= OnDraw;
         UpdateManager.DestroyIngameUpdate(OnTimeEvent);
-        GameManager.GameEvent += OnGameEvent;
+        GameManager.GameEvent -= OnGameEvent;
     }
 
     private void OnDraw()

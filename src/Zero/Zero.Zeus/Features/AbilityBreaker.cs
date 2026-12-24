@@ -42,7 +42,7 @@ internal sealed class AbilityBreaker : BaseTaskHandler
     {
         base.Dispose();
 
-        AbilityBreakerMenu.EnableItem.ValueChanged += EnableChanged;
+        AbilityBreakerMenu.EnableItem.ValueChanged -= EnableChanged;
 
         if (AbilityBreakerMenu.EnableItem.Value)
         {
